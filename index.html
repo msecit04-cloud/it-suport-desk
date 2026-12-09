@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT Support Desk</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 30px 15px;
+    background: #f1f5f9;
+}
+
+.container {
+    max-width: 650px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+h2 {
+    text-align: center;
+    color: #173b68;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 7px;
+    color: #334155;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.required {
+    color: red;
+}
+
+#success {
+    display: none;
+    margin-top: 18px;
+    padding: 12px;
+    background: #dcfce7;
+    color: #166534;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 12px;
+    color: #64748b;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>IT Support Desk</h2>
+    <p class="subtitle">Submit your IT issue or service request</p>
+
+    <form id="supportForm">
+
+        <div class="form-group">
+            <label>Employee Name <span class="required">*</span></label>
+            <input type="text" name="employee" required
+                   placeholder="Enter your name">
+        </div>
+
+        <div class="form-group">
+            <label>Employee ID <span class="required">*</span></label>
+            <input type="text" name="employeeId" required
+                   placeholder="Enter employee ID">
+        </div>
+
+        <div class="form-group">
+            <label>Email Address <span class="required">*</span></label>
+            <input type="email" name="email" required
+                   placeholder="Enter your email">
+        </div>
+
+        <div class="form-group">
+            <label>Department</label>
+            <select name="department">
+                <option value="">Select Department</option>
+                <option>HR</option>
+                <option>Finance</option>
+                <option>IT</option>
+                <option>Operations</option>
+                <option>Sales</option>
+                <option>Admin</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Issue Category <span class="required">*</span></label>
+            <select name="category" required>
+                <option value="">Select Issue Category</option>
+                <option>Hardware</option>
+                <option>Software</option>
+                <option>Network / Internet</option>
+                <option>Email / Outlook</option>
+                <option>Password Reset</option>
+                <option>Printer Issue</option>
+                <option>Access / Permission</option>
+                <option>Other</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Priority <span class="required">*</span></label>
+            <select name="priority" required>
+                <option value="">Select Priority</option>
+                <option>Low</option>
+                <option>Medium</option>
+                <option>High</option>
+                <option>Critical</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Issue Subject <span class="required">*</span></label>
+            <input type="text" name="subject" required
+                   placeholder="Briefly describe the issue">
+        </div>
+
+        <div class="form-group">
+            <label>Issue Description <span class="required">*</span></label>
+            <textarea name="description" required
+                placeholder="Explain your IT issue in detail..."></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Upload Attachment</label>
+            <input type="file" name="attachment">
+        </div>
+
+        <button type="submit">Submit IT Ticket</button>
+
+    </form>
+
+    <div id="success">
+        Your IT support request has been submitted successfully!
+    </div>
+
+    <div class="footer">
+        IT Support Desk | Technical Assistance Portal
+    </div>
+
+</div>
+
+<script>
+document.getElementById("supportForm")
+.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const ticketID = "IT-" + Date.now().toString().slice(-8);
+
+    document.getElementById("success").innerHTML =
+        "Ticket submitted successfully!<br>Your Ticket ID: " + ticketID;
+
+    document.getElementById("success").style.display = "block";
+
+    this.reset();
+});
+</script>
+
+</body>
+</html>
